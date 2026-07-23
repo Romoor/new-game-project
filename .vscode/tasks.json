@@ -1,0 +1,40 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build C# (.NET)",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "build",
+                "${workspaceFolder}", // Targets the project directory directly
+                "/property:GenerateFullPaths=true",
+                "/consoleloggerparameters:NoSummary"
+            ],
+            "problemMatcher": "$msCompile",
+            "group": "build"
+        },
+        {
+            "label": "Build C++ (GDExtension)",
+            "type": "shell",
+            "command": "scons", // Swapped to scons by default; change if using CMake
+            "args": [
+                "platform=windows", // Options: windows, osx, linuxbsd
+                "target=template_debug"
+            ],
+            "problemMatcher": "$msCompile",
+            "group": "build"
+        },
+        {
+            "label": "Build Full Godot Project",
+            "dependsOn": [
+                "Build C++ (GDExtension)",
+                "Build C# (.NET)"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}

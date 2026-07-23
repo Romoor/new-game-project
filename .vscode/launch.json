@@ -1,0 +1,33 @@
+// (Ctrl + Shift + D) [run or debug] select "Debug Godot (C# + C++)" and hit F5
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch Godot (C++ Debugger)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "C:/Users/olivi/Downloads/Godot_v4.7-stable_mono_win64/Godot_v4.7-stable_mono_win64/Godot_v4.7-stable_mono_win64.exe", // Path to your Godot Mono binary
+            "args": [
+                "--path",
+                "${workspaceFolder}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "Build Full Godot Project"
+        },
+        {
+            "name": "Attach C# Debugger",
+            "type": "coreclr",
+            "request": "attach",
+            "processId": "${command:pickProcess}"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Debug Godot (C# + C++)",
+            "configurations": [
+                "Launch Godot (C++ Debugger)",
+                "Attach C# Debugger"
+            ]
+        }
+    ]
+}
