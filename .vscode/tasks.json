@@ -20,7 +20,8 @@
             "command": "scons", // Swapped to scons by default; change if using CMake
             "args": [
                 "platform=windows", // Options: windows, osx, linuxbsd
-                "target=template_debug"
+                "target=template_debug",
+                "use_mingw=yes"
             ],
             "problemMatcher": "$msCompile",
             "group": "build"
